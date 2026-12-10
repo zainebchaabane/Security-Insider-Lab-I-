@@ -5,7 +5,7 @@
 This lab implements a real-time DDoS detection and mitigation pipeline using machine learning and eBPF/XDP.
 
 Building on the machine-learning models trained in the previous labs using CICIDS2017, the objective is to apply a trained classifier to live network traffic and filter packets based on its predictions.
-![Lab Architecture](/screenshots/demo.mp4) 
+![Demo](screenshots/demo.gif) 
 
 The pipeline consists of:
 
@@ -17,7 +17,7 @@ The pipeline consists of:
 The objective is to demonstrate the complete cycle from live traffic capture to classification and kernel-level filtering.
 
 ## Architecture
-![Lab Architecture](/screenshots/graph.png) 
+![Lab Architecture](screenshots/graph.png) 
 
 ```text
 Live Network Traffic
