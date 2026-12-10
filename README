@@ -1,0 +1,72 @@
+## Task 4 – Docker Container Communication
+
+The objective of this task is to establish communication between three Docker containers connected to a shared bridge network.
+
+### Container configuration
+
+- **Nginx:** Web server using the `nginx:alpine` image.
+- **Apache:** Web server using the `httpd:alpine` image.
+- **Client:** Alpine Linux container equipped with curl and iputils.
+- **Network:** A shared Docker bridge network named `lab-network`.
+
+### Execution
+
+Navigate to the Docker directory:
+
+```bash
+cd docker
+```
+
+Validate the Docker Compose configuration:
+
+```bash
+sudo docker-compose config
+```
+
+Create and start the containers:
+
+```bash
+sudo docker-compose up -d
+```
+
+Verify that all three containers are running:
+
+```bash
+sudo docker ps
+```
+
+Access the client container:
+
+```bash
+sudo docker-compose exec client sh
+```
+
+Test connectivity to both web servers:
+
+```bash
+ping -c 4 nginx
+ping -c 4 apache
+```
+
+Verify HTTP communication:
+
+```bash
+curl -I http://nginx
+curl -I http://apache
+```
+
+Both web servers returned HTTP 200 OK during testing, confirming successful HTTP communication between the containers.
+
+### Cleanup
+
+Exit the client container:
+
+```bash
+exit
+```
+
+Stop and remove the containers and the associated Compose network:
+
+```bash
+sudo docker-compose down
+```
